@@ -1,0 +1,44 @@
+* { 
+    margin: 0; padding: 0; box-sizing: border-box;
+}
+
+body
+{ 
+font-family: 'Poppins', sans-serif;
+background: #f0f4ff;
+display: flex;
+height: 100vh;
+overflow: hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar 
+{
+width: 220px;
+background: #1e1b4b;
+color: #fff;
+display: flex;
+flex-direction: column;
+padding: 24px 0;
+flex-shrink: 0;
+}
+
+.logo 
+{
+padding: 0 20px 24px;
+border-bottom: 1px solid #312e81;
+}
+
+.logo h2 
+{
+font-size: 1.1rem;
+color: #a5b4fc;
+}
+
+.logo p
+{
+font-size: 0.7rem;
+color: #6366f1;
+margin-top: 2px;
+}

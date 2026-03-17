@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReadSpace</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">📚<span>ReadSpace</span></div>
+  <div class="nav-item active" onclick="showPage('books',this)"><span class="icon">🏠</span><span>Library</span></div>
+  <div class="nav-item" onclick="showPage('dashboard',this)"><span class="icon">📊</span><span>Dashboard</span></div>
+  <div class="nav-item" onclick="showPage('add',this)"><span class="icon">➕</span><span>Add Book</span></div>
+  <div class="nav-item" onclick="showPage('records',this)"><span class="icon">📋</span><span>Records</span></div>
+  <div class="nav-item" onclick="showPage('account',this)"><span class="icon">👤</span><span>Account</span></div>
+  <div class="sidebar-footer"><p>© 2026 ReadSpace</p></div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <h2 id="pageTitle">Library</h2>
+    <div class="search">
+      <input id="searchInput" placeholder="🔍  Search books..." oninput="filterBooks()">
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- BOOKS PAGE -->
+    <div class="page active" id="page-books">
+      <div class="books-grid" id="booksGrid"></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="page" id="page-dashboard">
+      <div class="stats">
+        <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Total Books</div></div>
+        <div class="stat"><div class="num" id="statUsers">0</div><div class="lbl">Registered Users</div></div>
+        <div class="stat"><div class="num" id="statAvail">0</div><div class="lbl">Available</div></div>
+        <div class="stat"><div class="num">🟢</div><div class="lbl">System Online</div></div>
+      </div>
+      <p style="color:var(--muted);font-size:14px">Welcome to ReadSpace dashboard. Manage books, users and records from the sidebar.</p>
+    </div>
+
+    <!-- ADD BOOK -->
+    <div class="page" id="page-add">
+      <div class="add-form">
+        <h3>Add New Book</h3>
+        <div class="form-row">
+          <div class="field"><label>Title</label><input id="bTitle" placeholder="Book Title"></div>
+          <div class="field"><label>Author</label><input id="bAuthor" placeholder="Author Name"></div>
+          <div class="field full"><label>Cover Image URL</label><input id="bImage" placeholder="https://covers.openlibrary.org/..."></div>
+          <div class="full"><button class="btn-full" onclick="addBook()">Add to Library</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECORDS -->
+    <div class="page" id="page-records">
+      <table id="bookTable">
+        <tr><th>Title</th><th>Author</th><th>Cover</th><th>Status</th><th>Action</th></tr>
+      </table>
+    </div>
+
+    <!-- ACCOUNT -->
+    <div class="page" id="page-account">
+      <div class="auth-wrap">
+        <div class="auth-card">
+          <h3>Login</h3>
+          <div class="field"><label>Email</label><input id="loginEmail" placeholder="you@email.com"></div>
+          <div class="field"><label>Password</label><input id="loginPass" type="password" placeholder="••••••••"></div>
+          <button class="btn-full" onclick="loginUser()">Login →</button>
+        </div>
+        <div class="auth-card">
+          <h3>Register</h3>
+          <div class="field"><label>Full Name</label><input id="regName" placeholder="Your Name"></div>
+          <div class="field"><label>Email</label><input id="regEmail" placeholder="you@email.com"></div>
+          <div class="field"><label>Password</label><input id="regPass" type="password" placeholder="••••••••"></div>
+          <button class="btn-full" onclick="registerUser()">Create Account →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
